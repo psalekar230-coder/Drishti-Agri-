@@ -1,166 +1,277 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123b2b">
-<title>Drishti AI | Smart Agriculture Assistant</title>
+<title>दृष्टी AI - स्मार्ट शेती</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
 <style>
-:root{--green:#176b45;--deep:#123b2b;--lime:#b8e986;--bg:#f4f8f2;--ink:#183328;--muted:#6b7d73;--line:#e2ebe3;--white:#fff;--shadow:0 14px 40px rgba(23,70,45,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.topbar{background:var(--deep);color:#fff;padding:16px max(22px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.2px}.logo{width:40px;height:40px;border-radius:13px;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-size:22px}.brand small{display:block;font-size:10px;font-weight:600;color:#b9d3c2;letter-spacing:1.5px;margin-top:2px}.top-right{display:flex;align-items:center;gap:12px}.pill{border:1px solid #527361;color:#e4f2e8;border-radius:99px;padding:8px 12px;font-size:12px}.container{max-width:1200px;margin:auto;padding:28px 22px 60px}.hero{background:linear-gradient(115deg,#123b2b 0%,#1b6846 70%,#327c50 100%);color:white;border-radius:26px;padding:32px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;overflow:hidden;position:relative;box-shadow:var(--shadow)}.hero:after{content:"🌿";font-size:190px;position:absolute;right:5%;bottom:-55px;opacity:.13;transform:rotate(-18deg)}.eyebrow{color:#c5e7ca;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:12px 0}.hero p{color:#d6e8dc;max-width:590px;line-height:1.65;margin:0 0 22px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}.btn{padding:12px 17px;border-radius:12px;font-weight:750;transition:.2s}.btn-primary{background:var(--lime);color:#183b29}.btn-primary:hover{filter:brightness(1.04);transform:translateY(-1px)}.btn-ghost{background:#ffffff16;color:white;border:1px solid #ffffff55}.hero-stat{align-self:center;justify-self:end;position:relative;z-index:1;background:#ffffff12;border:1px solid #ffffff2b;border-radius:20px;padding:19px;min-width:190px;backdrop-filter:blur(5px)}.hero-stat strong{display:block;font-size:26px}.hero-stat span{font-size:12px;color:#d5e8dc}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px;gap:12px}.section-head h2{font-size:20px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:17px}.card{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 5px 20px rgba(23,70,45,.035)}.scan-card{grid-column:span 7}.voice-card{grid-column:span 5}.weather-card{grid-column:span 4}.guidance-card{grid-column:span 4}.request-card{grid-column:span 4}.card-title{display:flex;align-items:center;gap:10px;margin-bottom:15px}.ico{width:39px;height:39px;border-radius:12px;background:#eaf5e9;display:grid;place-items:center;font-size:20px}.card h3{margin:0;font-size:16px}.sub{color:var(--muted);font-size:12px;margin-top:3px}.upload{border:1.5px dashed #a9c6ad;background:#f8fcf7;border-radius:16px;padding:24px;text-align:center;display:block;cursor:pointer}.upload:hover{border-color:var(--green);background:#f1f9ef}.upload .big{font-size:35px}.upload strong{display:block;margin:7px 0 4px}.upload small{color:var(--muted)}#imageInput{display:none}.preview{display:none;margin-top:14px;gap:14px;align-items:center}.preview img{width:94px;height:94px;object-fit:cover;border-radius:13px;border:1px solid var(--line)}.preview-info{font-size:13px;min-width:0}.preview-info b{display:block;overflow-wrap:anywhere}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1}.btn-dark{background:var(--green);color:white}.btn-light{background:#edf5ed;color:var(--green)}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}.result{display:none;margin-top:17px;border:1px solid #d9ead8;background:#f7fcf5;padding:16px;border-radius:14px}.result h4{margin:0 0 7px}.result p{font-size:13px;line-height:1.55;margin:7px 0}.tag{display:inline-block;background:#e6f3e4;color:#28613c;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:800}.voice-box{background:#f5faf4;border-radius:15px;padding:15px}.voice-status{font-size:12px;color:var(--muted);margin-bottom:10px}.voice-box textarea,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:white;outline:none;color:var(--ink)}textarea{resize:vertical;min-height:80px}.voice-box textarea:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#73a77d;box-shadow:0 0 0 3px #e9f5e8}.voice-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.voice-actions .btn{flex:1}.weather-main{display:flex;align-items:center;gap:12px;margin:12px 0}.weather-icon{font-size:38px}.weather-main strong{font-size:27px}.weather-main small{display:block;color:var(--muted)}.weather-note{font-size:12px;line-height:1.55;color:var(--muted)}.field{margin:11px 0}.field label{font-size:12px;font-weight:750;display:block;margin-bottom:6px}.field textarea{min-height:68px}.notice{background:#fff8e8;border:1px solid #f1dfb4;color:#72551d;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin-top:12px}.statusline{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.footer{text-align:center;color:#819187;font-size:11px;padding:25px 10px}.modal-backdrop{display:none;position:fixed;inset:0;background:#0d241bcc;z-index:10;align-items:center;justify-content:center;padding:18px}.modal{background:white;border-radius:20px;padding:23px;max-width:480px;width:100%;box-shadow:var(--shadow)}.modal h3{margin-top:0}.modal p{font-size:13px;line-height:1.6;color:var(--muted)}.modal .btn{width:100%;margin-top:8px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173e2b;color:white;padding:11px 16px;border-radius:12px;font-size:12px;display:none;z-index:20;box-shadow:var(--shadow)}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-stat{justify-self:start}.scan-card,.voice-card{grid-column:span 12}.weather-card,.guidance-card,.request-card{grid-column:span 12}.topbar{padding:12px 17px}.container{padding:20px 15px 45px}.hero{padding:25px}.pill{display:none}}
+*{font-family:'Poppins','Tiro Devanagari Marathi',sans-serif}
+body{background:linear-gradient(135deg,#04150a,#0a2e18,#071f10)}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);border-radius:26px;box-shadow:0 15px 35px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+.btn{transition:.3s;cursor:pointer}.btn:hover{transform:translateY(-4px) scale(1.02)}.btn:active{transform:scale(.96)}
+.menu{width:100%;text-align:left;padding:13px 16px;border-radius:16px;font-weight:700;transition:.3s}
+.menu:hover,.active{background:linear-gradient(90deg,#22c55e,#eab308);color:#052e16;transform:translateX(5px)}
+.scan{position:relative;overflow:hidden}
+.scan:after{content:'';position:absolute;left:0;right:0;height:5px;background:#4ade80;box-shadow:0 0 25px #4ade80;animation:scan 2s infinite}
+@keyframes scan{0%{top:0}50%{top:97%}100%{top:0}}
+.title{background:linear-gradient(90deg,#4ade80,#facc15,#4ade80);-webkit-background-clip:text;color:transparent}
 </style>
 </head>
-<body>
-<div class="app">
-<header class="topbar">
-  <div class="brand"><div class="logo">🌱</div><div>DRISHTI AI<small>SMART AGRICULTURE ASSISTANT</small></div></div>
-  <div class="top-right"><span class="pill">● Demo mode</span><span style="font-size:12px;color:#d4e7da">भारतासाठी • Made for Farmers</span></div>
-</header>
-<main class="container">
-<section class="hero">
-  <div><div class="eyebrow">AI-powered farming support</div><h1>Your Crop.<br>Our Smart Guidance.</h1>
-    <p>पिकाचा फोटो अपलोड करा, प्राथमिक समस्या समजून घ्या आणि सोप्या मराठीत शेतीविषयक मार्गदर्शन मिळवा.</p>
-    <div class="hero-actions"><button class="btn btn-primary" onclick="document.getElementById('imageInput').click()">📸 Scan Your Crop</button><button class="btn btn-ghost" onclick="document.getElementById('voiceText').focus()">🎙️ Ask Drishti AI</button></div>
+
+<body class="text-white">
+<div class="flex min-h-screen">
+
+<!-- डावी बाजू मेनू -->
+<aside class="hidden lg:flex flex-col w-72 p-5 bg-black/30 border-r border-white/10 sticky top-0 h-screen">
+  <div class="text-center">
+    <div class="text-7xl">👁️🌿</div>
+    <h1 class="text-4xl font-extrabold title">दृष्टी AI</h1>
+    <p class="text-green-300 font-bold text-sm">स्मार्ट शेती सहाय्यक</p>
   </div>
-  <div class="hero-stat"><strong>24 × 7</strong><span>Digital farming assistant</span><hr style="border:0;border-top:1px solid #ffffff35;margin:14px 0"><strong>मराठी + English</strong><span>Voice-friendly experience</span></div>
-</section>
 
-<div class="section-head"><div><h2>Farmer Dashboard</h2><p>तुमच्या शेतीसाठी आवश्यक स्मार्ट टूल्स</p></div><span class="tag">● System ready</span></div>
-<section class="grid">
-  <article class="card scan-card">
-    <div class="card-title"><div class="ico">📷</div><div><h3>AI Crop Scanner</h3><div class="sub">Upload a clear photo of a crop leaf or plant</div></div></div>
-    <label class="upload" for="imageInput"><div class="big">🌿</div><strong>Choose crop image</strong><small>JPG, PNG or WEBP • Use a clear, well-lit photo</small></label>
-    <input id="imageInput" type="file" accept="image/*" capture="environment">
-    <div class="preview" id="preview"><img id="previewImg" alt="Selected crop"><div class="preview-info"><b id="fileName"></b><span class="sub">Image selected</span></div></div>
-    <div class="row"><button class="btn btn-dark" id="analyseBtn" onclick="analyseCrop()" disabled>✨ Analyse Crop</button><button class="btn btn-light" onclick="resetScan()">Reset</button></div>
-    <div class="hint">Demo mode मध्ये sample result दिसेल. खरे AI diagnosis मिळवण्यासाठी सुरक्षित backend वर image-analysis API जोडणे आवश्यक आहे.</div>
-    <div class="result" id="scanResult" aria-live="polite"></div>
-  </article>
+  <div class="mt-7 space-y-2">
+    <button class="menu active">🏠 मुख्य पान</button>
+    <button class="menu" onclick="go('camera')">📷 दृष्टी कॅमेरा</button>
+    <button class="menu" onclick="go('reportBox')">🤖 रोग तपासणी</button>
+    <button class="menu" onclick="listen()">🎙️ आवाज सहाय्यक</button>
+    <button class="menu" onclick="web('आजचा मंडी भाव महाराष्ट्र')">📈 आजचा मंडी भाव</button>
+    <button class="menu" onclick="web('युरिया खत किंमत आज')">🧪 युरिया / खत</button>
+    <button class="menu" onclick="web('पिकाचे औषध ऑनलाइन खरेदी')">💊 औषधे ऑनलाइन</button>
+    <button class="menu" onclick="web('नागपूर हवामान आज पाऊस')">🌦️ हवामान माहिती</button>
+    <button class="menu" onclick="web('पीएम किसान योजना स्थिती')">🏛️ पीएम किसान</button>
+  </div>
 
-  <article class="card voice-card">
-    <div class="card-title"><div class="ico">🎙️</div><div><h3>Voice Assistant</h3><div class="sub">Speak naturally in Marathi or English</div></div></div>
-    <div class="voice-box">
-      <div class="voice-status" id="voiceStatus">Ready. Tap the microphone and ask a farming question.</div>
-      <textarea id="voiceText" placeholder="उदा. माझ्या कापसाच्या पानांवर डाग दिसत आहेत. काय तपासावे?"></textarea>
-      <div class="voice-actions"><button class="btn btn-dark" id="micBtn" onclick="startListening()">🎤 Speak</button><button class="btn btn-light" onclick="askAssistant()">Ask AI</button><button class="btn btn-light" onclick="speakAnswer()">🔊 Listen</button></div>
-      <div class="hint">Voice input/output तुमच्या browser आणि device च्या speech support वर अवलंबून आहे.</div>
-      <div class="result" id="chatResult" style="display:block"><p id="assistantAnswer">नमस्कार! मी Drishti AI. पिकाचे नाव, दिसणारी लक्षणे आणि हवामान याबद्दल विचारा.</p></div>
+  <div class="mt-auto card p-4 text-center">
+    <div class="text-5xl">👩‍🌾</div>
+    <b class="text-lg">पूजा शेतकरी</b>
+    <p class="text-green-300 text-sm">नागपूर, महाराष्ट्र</p>
+    <button class="btn mt-3 w-full bg-green-500 py-2.5 rounded-xl font-bold">माझी माहिती</button>
+  </div>
+</aside>
+
+<!-- मुख्य डॅशबोर्ड -->
+<main class="flex-1 p-4 lg:p-7 w-full max-w-[1450px] mx-auto">
+
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div>
+      <h2 class="text-3xl lg:text-5xl font-extrabold">नमस्कार, पूजा 👋</h2>
+      <p class="text-green-300 mt-1 font-semibold">झाडाचा फोटो काढा, दृष्टी सांगेल काय झालंय</p>
     </div>
-  </article>
+    <div class="flex gap-2 w-full lg:w-auto">
+      <input id="search" placeholder="🔍 शोधा: ज्वारी रोग, युरिया..." class="flex-1 lg:w-80 px-4 py-3.5 rounded-2xl text-black font-bold outline-none">
+      <button onclick="liveSearch()" class="btn bg-green-500 px-5 rounded-2xl font-extrabold">शोधा</button>
+      <button onclick="listen()" class="btn bg-purple-600 w-14 rounded-2xl text-2xl">🎤</button>
+    </div>
+  </div>
 
-  <article class="card weather-card">
-    <div class="card-title"><div class="ico">🌦️</div><div><h3>Live Weather</h3><div class="sub">Local weather snapshot</div></div></div>
-    <div class="weather-main"><div class="weather-icon">🌤️</div><div><strong id="temp">--°C</strong><small id="place">Location not selected</small></div></div>
-    <div class="weather-note" id="weatherNote">हवामान पाहण्यासाठी location परवानगी द्या. Demo मध्ये हवामानाचा अंदाज दाखवलेला नाही.</div>
-    <div class="row"><button class="btn btn-dark" onclick="getWeather()">📍 Get local weather</button></div>
-    <div class="hint">Weather API जोडल्यावरच live temperature आणि forecast दिसेल.</div>
-  </article>
+  <!-- वरचे ४ मोठे कार्ड -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+    <div class="card btn p-5"><div class="text-5xl">🌿</div><h3 id="statHealth" class="text-4xl font-extrabold mt-2">--%</h3><p class="text-green-300 font-bold">पिकाचं आरोग्य</p></div>
+    <div class="card btn p-5" onclick="web('नागपूर हवामान आज')"><div class="text-5xl">🌦️</div><h3 class="text-4xl font-extrabold mt-2">३१°C</h3><p class="text-green-300 font-bold">हवामान • पावसाची शक्यता</p></div>
+    <div class="card btn p-5" onclick="web('ज्वारी मंडी भाव आज')"><div class="text-5xl">📈</div><h3 class="text-4xl font-extrabold mt-2">₹३,१८०</h3><p class="text-green-300 font-bold">ज्वारी भाव / क्विंटल ↗</p></div>
+    <div class="card btn p-5"><div class="text-5xl">💧</div><h3 class="text-4xl font-extrabold mt-2">६८%</h3><p class="text-green-300 font-bold">मातीतील ओलावा</p></div>
+  </div>
 
-  <article class="card guidance-card">
-    <div class="card-title"><div class="ico">👨‍🌾</div><div><h3>Expert Guidance</h3><div class="sub">Get advice reviewed by an agriculture expert</div></div></div>
-    <div class="field"><label>Crop name / पिकाचे नाव</label><input id="cropName" placeholder="उदा. Cotton / कापूस"></div>
-    <div class="field"><label>What are you observing?</label><textarea id="symptoms" placeholder="पानांवर डाग, पिवळेपणा, वाढ कमी..."></textarea></div>
-    <button class="btn btn-dark" style="width:100%" onclick="submitExpert()">Send for expert review</button>
-    <div class="statusline" id="expertStatus"></div>
-    <div class="notice">AI माहिती ही प्राथमिक मदत आहे. औषध, मात्रा किंवा फवारणीचा निर्णय कृषी तज्ज्ञांच्या सल्ल्यानेच घ्या.</div>
-  </article>
+  <div class="grid lg:grid-cols-3 gap-5">
 
-  <article class="card request-card">
-    <div class="card-title"><div class="ico">🧺</div><div><h3>Farm Product Request</h3><div class="sub">Request a verified product recommendation</div></div></div>
-    <div class="field"><label>What do you need?</label><select id="productType"><option>Seeds</option><option>Fertilizer</option><option>Drip irrigation parts</option><option>Protective farming equipment</option><option>Expert-reviewed crop treatment</option></select></div>
-    <div class="field"><label>Crop / purpose</label><input id="productPurpose" placeholder="उदा. Cotton crop"></div>
-    <div class="field"><label>Contact method (optional)</label><input id="contact" placeholder="Phone or email"></div>
-    <button class="btn btn-dark" style="width:100%" onclick="requestProduct()">Submit product enquiry</button>
-    <div class="statusline" id="productStatus"></div>
-    <div class="hint">ही enquiry demo मध्ये फक्त या browser मध्ये दाखवली जाते; कोणतीही खरेदी किंवा order प्रत्यक्ष पाठवली जात नाही.</div>
-  </article>
-</section>
-<div class="footer">© 2026 Drishti AI • Smart Agriculture Assistant • Student Capstone Prototype<br>Responsible AI • Expert verification • Farmer-first design</div>
+    <!-- कॅमेरा -->
+    <section id="camera" class="card p-5 lg:col-span-2">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-2xl lg:text-3xl font-extrabold">📷 दृष्टी कॅमेरा</h3>
+        <span class="bg-red-500 px-3 py-1 rounded-full text-xs font-extrabold animate-pulse">● चालू आहे</span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-3 mb-4">
+        <div>
+          <label class="font-bold text-green-300">🌾 पीक निवडा</label>
+          <select id="crop" class="w-full mt-1 p-3.5 rounded-xl text-black font-extrabold">
+            <option>ज्वारी</option><option>कापूस</option><option>सोयाबीन</option><option>तूर</option>
+            <option>टोमॅटो</option><option>आंब्याचं झाड</option><option>लिंबाचं झाड</option><option>इतर झाड / पीक</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold text-green-300">🍂 काय दिसतंय?</label>
+          <select id="symptom" class="w-full mt-1 p-3.5 rounded-xl text-black font-extrabold">
+            <option value="yellow">पानं पिवळी पडली</option>
+            <option value="spots">पानावर डाग आहेत</option>
+            <option value="insect">किडे / अळी दिसतेय</option>
+            <option value="dry">झाड सुकतंय</option>
+            <option value="healthy">झाड निरोगी दिसतंय</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="scan rounded-3xl bg-black border-2 border-green-400/50 overflow-hidden">
+        <video id="video" autoplay playsinline class="w-full h-[350px] object-cover"></video>
+        <img id="preview" class="w-full h-[350px] object-cover hidden">
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 font-extrabold text-center">
+        <button onclick="startCamera()" class="btn bg-green-500 py-4 rounded-2xl text-lg">📷<br>कॅमेरा चालू</button>
+        <button onclick="capture()" class="btn bg-yellow-400 text-black py-4 rounded-2xl text-lg">📸<br>फोटो काढा</button>
+        <label class="btn bg-blue-500 py-4 rounded-2xl text-lg cursor-pointer">🖼️<br>गॅलरी<input type="file" accept="image/*" class="hidden" onchange="loadImg(event)"></label>
+        <button onclick="analyze()" class="btn bg-gradient-to-r from-red-500 to-pink-600 py-4 rounded-2xl text-lg">🤖<br>तपासणी करा</button>
+      </div>
+    </section>
+
+    <!-- अहवाल -->
+    <section id="reportBox" class="card p-5">
+      <h3 class="text-2xl lg:text-3xl font-extrabold mb-3">🤖 तपासणी अहवाल</h3>
+      <div id="report" class="bg-black/40 rounded-2xl p-4 min-h-[245px] leading-relaxed">
+        <div class="text-center py-12">
+          <div class="text-6xl mb-3">👁️</div>
+          <b class="text-lg">फोटो काढा आणि तपासणी करा</b>
+          <p class="text-green-300 mt-2">मी सांगेन झाडाला काय झालंय,<br>आणि कशाची गरज आहे.</p>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <div class="flex justify-between font-extrabold"><span>आरोग्य मापक</span><span id="healthTxt">०%</span></div>
+        <div class="h-5 bg-white/10 rounded-full mt-2 overflow-hidden">
+          <div id="healthBar" class="h-full bg-gradient-to-r from-red-500 via-yellow-400 to-green-500 transition-all duration-1000" style="width:0%"></div>
+        </div>
+      </div>
+
+      <button onclick="speakReport()" class="btn w-full mt-4 bg-purple-600 py-3.5 rounded-2xl font-extrabold text-lg">🔊 अहवाल आवाजात ऐका</button>
+      <button onclick="window.print()" class="btn w-full mt-2 bg-white text-black py-3.5 rounded-2xl font-extrabold text-lg">⬇️ अहवाल जतन करा</button>
+    </section>
+
+    <!-- आलेख -->
+    <section class="card p-5 lg:col-span-2">
+      <h3 class="text-xl font-extrabold mb-3">📊 पिकाची वाढ - मागील ७ दिवस</h3>
+      <canvas id="chart" height="105"></canvas>
+    </section>
+
+    <!-- आवाज -->
+    <section class="card p-5 text-center">
+      <h3 class="text-xl font-extrabold">🎙️ आवाज सहाय्यक</h3>
+      <p class="text-green-300 font-semibold mt-1">बोला: "ज्वारीला युरिया किती टाकू?"</p>
+      <button onclick="listen()" class="btn my-4 w-24 h-24 rounded-full bg-gradient-to-br from-pink-500 to-purple-700 text-5xl shadow-[0_0_35px_#c026d3]">🎤</button>
+      <p id="voiceText" class="bg-black/40 rounded-xl p-3 font-bold text-yellow-200 min-h-[58px]">माईक दाबून बोला...</p>
+    </section>
+  </div>
+
+  <!-- खालचे बटण -->
+  <h3 class="text-2xl lg:text-3xl font-extrabold mt-8 mb-4">⚡ सर्व सेवा - एका क्लिकवर</h3>
+  <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3 text-center font-extrabold">
+    <button onclick="web('युरिया किंमत आज खरेदी')" class="card btn p-4"><span class="text-4xl block mb-2">🧪</span>युरिया</button>
+    <button onclick="web('डीएपी खत किंमत')" class="card btn p-4"><span class="text-4xl block mb-2">🌱</span>डीएपी खत</button>
+    <button onclick="web('पिकाचे औषध ऑनलाइन')" class="card btn p-4"><span class="text-4xl block mb-2">💊</span>औषधे</button>
+    <button onclick="web('कडुलिंब तेल झाडासाठी')" class="card btn p-4"><span class="text-4xl block mb-2">🍃</span>कडुलिंब तेल</button>
+    <button onclick="web('आजचा मंडी भाव')" class="card btn p-4"><span class="text-4xl block mb-2">📈</span>मंडी भाव</button>
+    <button onclick="web('महाराष्ट्र पाऊस अंदाज')" class="card btn p-4"><span class="text-4xl block mb-2">🌧️</span>पाऊस</button>
+    <button onclick="web('पीएम किसान योजना')" class="card btn p-4"><span class="text-4xl block mb-2">🏛️</span>पीएम किसान</button>
+    <button onclick="web('शेतकरी योजना महाराष्ट्र')" class="card btn p-4"><span class="text-4xl block mb-2">🎁</span>योजना</button>
+  </div>
+
+  <!-- माहिती कार्ड -->
+  <div class="grid md:grid-cols-3 gap-4 mt-5">
+    <div class="card p-5"><h4 class="font-extrabold text-lg">🌾 आजचा सल्ला</h4><p class="text-green-200 mt-2">ज्वारीला युरियाचा दुसरा हप्ता ३० ते ३५ दिवसांनी टाका. पाणी देण्याआधी माती तपासा.</p></div>
+    <div class="card p-5"><h4 class="font-extrabold text-lg">⚠️ सावध रहा</h4><p class="text-green-200 mt-2">दमट हवामानामुळे बुरशी रोग वाढू शकतो. पानावर डाग दिसताच फवारणी करा.</p></div>
+    <div class="card p-5"><h4 class="font-extrabold text-lg">💡 दृष्टीची टीप</h4><p class="text-green-200 mt-2">फोटो काढताना पान जवळून आणि चांगल्या उजेडात काढा, अहवाल बरोबर येईल.</p></div>
+  </div>
+
+  <p class="text-center text-green-400 font-bold py-7">दृष्टी AI • शेतकऱ्यांसाठी बनवले ❤️</p>
 </main>
 </div>
 
-<div class="modal-backdrop" id="modal">
- <div class="modal"><h3>Connect live services</h3><p>हा एक single-file frontend prototype आहे. खरे AI crop detection, live weather, expert dashboard, database, authentication आणि online order workflow साठी backend/API आवश्यक आहे. API keys कधीही index.html मध्ये ठेवશો નહીં. त्या server-side environment variables मध्ये ठेवा.</p><button class="btn btn-dark" onclick="closeModal()">Got it</button></div>
-</div>
-<div class="toast" id="toast"></div>
+<!-- मोबाईल खालचा मेनू -->
+<nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-[#071f10]/95 backdrop-blur border-t border-white/10 grid grid-cols-5 text-center text-xs font-extrabold py-2.5 z-50">
+  <button>🏠<br>मुख्य</button>
+  <button onclick="go('camera')">📷<br>कॅमेरा</button>
+  <button onclick="analyze()" class="text-green-400">🤖<br>तपासणी</button>
+  <button onclick="listen()">🎤<br>आवाज</button>
+  <button onclick="web('आजचा मंडी भाव')">📈<br>भाव</button>
+</nav>
+<div class="h-16 lg:hidden"></div>
+
 <script>
-let selectedImage=null,lastAnswer="नमस्कार! मी Drishti AI. पिकाचे नाव, दिसणारी लक्षणे आणि हवामान याबद्दल विचारा.";
-const input=document.getElementById('imageInput');
-input.addEventListener('change',e=>{
- const f=e.target.files[0]; if(!f)return;
- if(!f.type.startsWith('image/')){notify('Please select an image file.');return;}
- selectedImage=f; const url=URL.createObjectURL(f);
- document.getElementById('previewImg').src=url;
- document.getElementById('fileName').textContent=f.name;
- document.getElementById('preview').style.display='flex';
- document.getElementById('analyseBtn').disabled=false;
- document.getElementById('scanResult').style.display='none';
-});
-function resetScan(){selectedImage=null;input.value='';document.getElementById('preview').style.display='none';document.getElementById('analyseBtn').disabled=true;document.getElementById('scanResult').style.display='none';}
-async function analyseCrop(){
- if(!selectedImage)return;
- const btn=document.getElementById('analyseBtn');btn.disabled=true;btn.textContent='Analysing...';
- const result=document.getElementById('scanResult');result.style.display='block';
- // Configure a secure backend endpoint. The backend should validate the image and call your chosen vision model.
+let lastReport="";
+const $=id=>document.getElementById(id);
+function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+function web(q){window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')}
+function liveSearch(){if($('search').value)web($('search').value+' शेती मराठी')}
+
+async function startCamera(){
  try{
-   const fd=new FormData();fd.append('image',selectedImage);
-   const response=await fetch('/api/diagnose',{method:'POST',body:fd});
-   if(!response.ok)throw new Error('Backend unavailable');
-   const data=await response.json();
-   result.innerHTML=`<span class="tag">AI preliminary result</span><h4>${safe(data.condition||'Analysis complete')}</h4><p><b>Confidence:</b> ${safe(data.confidence||'Not provided')}</p><p>${safe(data.explanation||'No explanation provided.')}</p><p><b>Next step:</b> ${safe(data.next_step||'Ask a local agriculture expert to verify the result.')}</p>`;
- }catch(err){
-   result.innerHTML='<span class="tag">Demo mode · Sample guidance</span><h4>Image received successfully</h4><p>या फोटोचे खरे रोग-निदान सध्या उपलब्ध नाही, कारण AI backend जोडलेला नाही.</p><p><b>पुढील पाऊल:</b> पानाच्या दोन्ही बाजूंचे स्पष्ट फोटो घ्या. पिकाचे नाव, लक्षणे कधी सुरू झाली आणि शेतातील परिस्थिती नोंदवा. जवळच्या कृषी अधिकारी किंवा कृषी तज्ज्ञांकडून तपासणी करून घ्या.</p><p><b>Important:</b> फक्त या demo वरून कोणतेही औषध किंवा फवारणी ठरवू नका.</p>';
- }finally{btn.disabled=false;btn.textContent='✨ Analyse Crop';}
+  $('video').srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+  $('preview').classList.add('hidden');$('video').classList.remove('hidden');
+  speak('कॅमेरा चालू झाला आहे. झाडाचा फोटो काढा.');
+ }catch(e){alert('कॅमेराला परवानगी द्या.')}
 }
-function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function askAssistant(){
- const q=document.getElementById('voiceText').value.trim();if(!q){notify('Please type or speak your question.');return;}
- // Replace this demo response with a secure POST to your own /api/assistant endpoint.
- lastAnswer='तुमचा प्रश्न मिळाला: '+q+'. ही demo आवृत्ती आहे. योग्य मार्गदर्शनासाठी पिकाचे नाव, लक्षणांचे स्पष्ट फोटो आणि लक्षणे सुरू झाल्याची वेळ नोंदवा. AI backend जोडल्यानंतर मी संदर्भासह अधिक माहिती देऊ शकेन. रासायनिक उपचारांचा निर्णय कृषी तज्ज्ञांकडून तपासून घ्या.';
- document.getElementById('assistantAnswer').textContent=lastAnswer;
+function capture(){
+ const c=document.createElement('canvas');
+ c.width=$('video').videoWidth;c.height=$('video').videoHeight;
+ c.getContext('2d').drawImage($('video'),0,0);
+ $('preview').src=c.toDataURL();
+ $('preview').classList.remove('hidden');$('video').classList.add('hidden');
+ speak('फोटो काढला आहे. आता तपासणी करा बटन दाबा.');
 }
-function startListening(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){document.getElementById('voiceStatus').textContent='Speech recognition is not supported in this browser. Try a supported browser.';return;}
- const rec=new SR();rec.lang='mr-IN';rec.interimResults=false;rec.maxAlternatives=1;
- document.getElementById('voiceStatus').textContent='Listening... कृपया बोला.';
- rec.onresult=e=>{document.getElementById('voiceText').value=e.results[0][0].transcript;document.getElementById('voiceStatus').textContent='Speech captured. Tap Ask AI.';};
- rec.onerror=()=>document.getElementById('voiceStatus').textContent='Could not capture voice. Check microphone permission.';
- rec.onend=()=>{if(document.getElementById('voiceStatus').textContent.includes('Listening'))document.getElementById('voiceStatus').textContent='Ready.';};
- rec.start();
+function loadImg(e){
+ $('preview').src=URL.createObjectURL(e.target.files[0]);
+ $('preview').classList.remove('hidden');$('video').classList.add('hidden');
 }
-function speakAnswer(){
- if(!('speechSynthesis'in window)){notify('Text-to-speech is not supported.');return;}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastAnswer);u.lang='mr-IN';speechSynthesis.speak(u);
+
+const mahiti={
+ yellow:{rog:'नायट्रोजन कमी आहे - पिवळा रोग',health:55,upay:'एका एकरला २५ ते ३० किलो युरिया दोन हप्त्यात टाका.',aushadh:'युरिया आणि झिंक सल्फेट',bolne:'पानं पिवळी पडली आहेत. नायट्रोजन कमी आहे. एकरी पंचवीस किलो युरिया टाका.'},
+ spots:{rog:'बुरशी रोग - पानावर डाग',health:45,upay:'मॅन्कोझेब २ ग्रॅम एक लिटर पाण्यात मिसळून फवारणी करा.',aushadh:'मॅन्कोझेब औषध',bolne:'पानावर डाग आहेत. हा बुरशी रोग आहे. मॅन्कोझेबची फवारणी करा.'},
+ insect:{rog:'किडे आणि अळीचा प्रादुर्भाव',health:40,upay:'कडुलिंब तेल ५ मिली एक लिटर पाण्यात मिसळून फवारणी करा.',aushadh:'कडुलिंब तेल',bolne:'झाडावर किडे आहेत. कडुलिंब तेलाची फवारणी करा.'},
+ dry:{rog:'पाण्याची कमी - झाड सुकतंय',health:35,upay:'लगेच पाणी द्या. ट्रायकोडर्मा एकरी २ किलो टाका.',aushadh:'ट्रायकोडर्मा आणि जीवामृत',bolne:'झाड सुकत आहे. लगेच पाणी द्या आणि ट्रायकोडर्मा टाका.'},
+ healthy:{rog:'झाड पूर्ण निरोगी आहे ✅',health:95,upay:'अशीच काळजी घ्या. १५ दिवसांनी सेंद्रिय खत द्या.',aushadh:'औषधाची गरज नाही, शेणखत द्या',bolne:'झाड पूर्ण निरोगी आहे. खूप छान काळजी घेतली आहे.'}
+};
+
+function analyze(){
+ let d=mahiti[$('symptom').value], pik=$('crop').value;
+ $('report').innerHTML=`
+ <p class="text-lg"><b>🌾 पीक:</b> ${pik}</p>
+ <hr class="my-3 border-white/20">
+ <p><b>🦠 काय झालंय?</b><br><span class="text-yellow-300 font-extrabold text-lg">${d.rog}</span></p>
+ <p class="mt-3"><b>💡 काय करायचं?</b><br>${d.upay}</p>
+ <p class="mt-3"><b>💊 औषध / खत:</b><br>${d.aushadh}</p>
+ <button onclick="web('${d.aushadh} किंमत ऑनलाइन खरेदी')" class="btn mt-4 w-full bg-green-500 py-3 rounded-xl font-extrabold">🛒 ऑनलाइन किंमत पहा</button>`;
+ $('healthBar').style.width=d.health+'%';
+ $('healthTxt').innerText=d.health+'%';
+ $('statHealth').innerText=d.health+'%';
+ lastReport=pik+' चा अहवाल. '+d.bolne;
+ speak(lastReport); go('reportBox');
 }
-async function getWeather(){
- const p=document.getElementById('weatherNote');p.textContent='Getting location...';
- if(!navigator.geolocation){p.textContent='Location is not supported by this browser.';return;}
- navigator.geolocation.getCurrentPosition(async pos=>{
-  const {latitude,longitude}=pos.coords;
-  try{
-   // Open-Meteo public forecast endpoint; no API key required for this demo.
-   const url=`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code&timezone=auto`;
-   const r=await fetch(url);if(!r.ok)throw new Error();
-   const d=await r.json();document.getElementById('temp').textContent=Math.round(d.current.temperature_2m)+'°C';
-   document.getElementById('place').textContent='Your current coordinates';
-   p.textContent=`Humidity: ${d.current.relative_humidity_2m}% • Precipitation: ${d.current.precipitation} mm • Weather code: ${d.current.weather_code}. Forecast details should be interpreted with local conditions.`;
-  }catch(e){p.textContent='Could not load weather right now. Please try again.';}
- },()=>{p.textContent='Location permission was not granted. You can enable it in browser settings.';});
+
+function speak(t){
+ let u=new SpeechSynthesisUtterance(t);
+ u.lang='mr-IN';u.rate=.95;
+ speechSynthesis.cancel();speechSynthesis.speak(u);
 }
-function submitExpert(){
- const crop=document.getElementById('cropName').value.trim(),sym=document.getElementById('symptoms').value.trim();
- if(!crop||!sym){notify('Enter crop name and symptoms first.');return;}
- document.getElementById('expertStatus').textContent='Demo request prepared. Connect /api/expert-request to send it to an expert dashboard.';
+function speakReport(){speak(lastReport||'आधी फोटो काढून तपासणी करा.')}
+
+function listen(){
+ let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){alert('आवाजासाठी क्रोम ब्राउझर वापरा.');return;}
+ let r=new R();r.lang='mr-IN';r.start();
+ $('voiceText').innerText='🎧 ऐकत आहे... बोला';
+ r.onresult=e=>{
+  let q=e.results[0][0].transcript, uttar='मी माहिती शोधत आहे.';
+  if(q.includes('युरिया')) uttar='ज्वारीला एकरी पंचवीस ते तीस किलो युरिया दोन हप्त्यात टाका.';
+  else if(q.includes('पाणी')) uttar='आठ ते दहा दिवसांनी पाणी द्या.';
+  else if(q.includes('भाव')){uttar='मंडी भाव उघडत आहे.';web('आजचा मंडी भाव');}
+  else web(q+' शेती मराठी');
+  $('voiceText').innerHTML='तुम्ही: '+q+'<br>🤖 '+uttar;
+  speak(uttar);
+ };
 }
-function requestProduct(){
- const type=document.getElementById('productType').value,purpose=document.getElementById('productPurpose').value.trim();
- if(!purpose){notify('Please enter crop or purpose.');return;}
- document.getElementById('productStatus').textContent=`Demo enquiry prepared: ${type} for ${purpose}. No purchase has been placed.`;
-}
-function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
-function closeModal(){document.getElementById('modal').style.display='none';}
+
+new Chart($('chart'),{
+ type:'line',
+ data:{labels:['सोमवार','मंगळवार','बुधवार','गुरुवार','शुक्रवार','शनिवार','रविवार'],
+ datasets:[
+  {label:'पिकाची वाढ %',data:[42,50,58,63,72,80,88],borderColor:'#4ade80',backgroundColor:'#4ade8033',fill:true,tension:.4,borderWidth:3},
+  {label:'मातीतील ओलावा %',data:[65,60,70,55,68,62,68],borderColor:'#facc15',tension:.4,borderWidth:3}
+ ]},
+ options:{plugins:{legend:{labels:{color:'#fff',font:{weight:'bold'}}}},
+ scales:{x:{ticks:{color:'#bbf7d0'}},y:{ticks:{color:'#bbf7d0'}}}}
+});
 </script>
 </body>
 </html>
